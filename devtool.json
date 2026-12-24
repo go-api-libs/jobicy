@@ -1,0 +1,23 @@
+{
+	"description": "Go library for the Remote Jobs API/RSS Feed. Discover and integrate a diverse range of remote job listings with Jobicy's public API, RSS, and XML feeds. This API offers the latest remote job opportunities across various industries and regions, making it a valuable resource for developers and businesses looking to enhance their job feed platforms.",
+	"topics": [
+		"api",
+		"api-client",
+		"api-library",
+		"go",
+		"golang",
+		"integration",
+		"jobicy",
+		"jobicy-api",
+		"openapi",
+		"openapi3"
+	],
+	"coverage": 96.3,
+	"devtoolVersion": "v0.0.0-20261224124355-a14b11c03d02",
+	"kind": "apilib",
+	"tools": {
+		"golangci-lint": "v2.16.0",
+		"govulncheck": "v1.11.0",
+		"pkgsite": "v0.8.0"
+	}
+}
