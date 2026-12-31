@@ -3,7 +3,9 @@
 
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-blue)](./api/openapi.json) [![Official Documentation](https://img.shields.io/badge/docs-API-blue)](https://jobicy.com/jobs-rss-feed) ![API Health](https://img.shields.io/badge/API_health-95%25-brightgreen) [![Go Reference](https://pkg.go.dev/badge/github.com/go-api-libs/jobicy.svg)](https://pkg.go.dev/github.com/go-api-libs/jobicy) ![Code Coverage](https://img.shields.io/badge/coverage-94%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Discover and integrate a diverse range of remote job listings with Jobicy's public API. This API offers the latest remote job opportunities across various industries and regions, making it a valuable resource for developers and businesses looking to enhance their job feed platforms. Supports filters for job region, industry, and keywords to help you target specific job markets.
+<h3 align="center">Search remote jobs by country and field, in Go</h3>
+
+A Go client for the job board [Jobicy](https://jobicy.com). It searches the newest jobs that can be done from home, by country or region, by field of work and by keyword. It needs no key.
 
 ## Usage
 
@@ -13,14 +15,14 @@ To install the library, use the following command:
 go get github.com/go-api-libs/jobicy/pkg/jobicy
 ```
 
-
-### Example: 
+### Example: Search the jobs
 
 ```go
 package main
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/go-api-libs/jobicy/pkg/jobicy"
 )
@@ -31,8 +33,7 @@ func main() {
 		panic(err)
 	}
 
-	ctx := context.Background()
-	jobsList, err := c.ListRemoteJobs(ctx, &jobicy.ListRemoteJobsParams{
+	list, err := c.ListRemoteJobs(context.Background(), &jobicy.ListRemoteJobsParams{
 		Count:    20,
 		Geo:      "usa",
 		Industry: "marketing",
@@ -42,14 +43,16 @@ func main() {
 		panic(err)
 	}
 
-	// Use jobsList object
+	for _, job := range list.Jobs {
+		fmt.Println(job.JobTitle, "at", job.CompanyName, job.URL.String())
+	}
 }
-
 ```
 
 ## Additional Information
 
 - [**Go Reference**](https://pkg.go.dev/github.com/go-api-libs/jobicy): API documentation.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 - [**API documentation**](https://jobicy.com/jobs-rss-feed): The official API documentation.
 - [**OpenAPI Specification**](./api/openapi.json): The OpenAPI 3.1.0 specification.
 - [**freepublicapis.com**](https://freepublicapis.com/remote-jobs-api-rss-feed): The catalog this library was started from.
