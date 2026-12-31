@@ -4,14 +4,14 @@ To install the library, use the following command:
 go get github.com/go-api-libs/jobicy/pkg/jobicy
 ```
 
-
-### Example: 
+### Example: Search the jobs
 
 ```go
 package main
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/go-api-libs/jobicy/pkg/jobicy"
 )
@@ -22,8 +22,7 @@ func main() {
 		panic(err)
 	}
 
-	ctx := context.Background()
-	jobsList, err := c.ListRemoteJobs(ctx, &jobicy.ListRemoteJobsParams{
+	list, err := c.ListRemoteJobs(context.Background(), &jobicy.ListRemoteJobsParams{
 		Count:    20,
 		Geo:      "usa",
 		Industry: "marketing",
@@ -33,7 +32,8 @@ func main() {
 		panic(err)
 	}
 
-	// Use jobsList object
+	for _, job := range list.Jobs {
+		fmt.Println(job.JobTitle, "at", job.CompanyName, job.URL.String())
+	}
 }
-
 ```
