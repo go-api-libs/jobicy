@@ -97,6 +97,7 @@ func (c *Client) ListRemoteJobs(ctx context.Context, params *ListRemoteJobsParam
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":     []string{"application/json"},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
